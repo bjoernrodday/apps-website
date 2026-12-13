@@ -116,7 +116,7 @@ h1 {
 
 /* Kulturtöpfe: breite Karte über beide Spalten, Tablet statt Handys */
 .app.breit { grid-column: 1 / -1; flex-direction: row; }
-.app.breit .buehne { flex: 0 0 55%; height: auto; min-height: 340px; }
+.app.breit .buehne { flex: 0 0 50%; height: auto; min-height: 340px; }
 .buehne.kulturtoepfe { background: radial-gradient(110% 90% at 20% 40%, #46646F 0%, #37535F 55%, #2C454F 100%); }
 .buehne.kulturtoepfe .spruch { color: #F3E9D6; max-width: calc(100% - 350px); font-size: clamp(24px, 2.1vw, 28px); }
 .tablet {
