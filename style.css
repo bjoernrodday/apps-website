@@ -114,6 +114,18 @@ h1 {
 .buehne.morgenwaerts .telefon { border-color: #F1EEE8; }
 .buehne.morgenwaerts .spruch { color: #fff; }
 
+/* Kulturtöpfe: breite Karte über beide Spalten, Tablet statt Handys */
+.app.breit { grid-column: 1 / -1; flex-direction: row; }
+.app.breit .buehne { flex: 0 0 55%; height: auto; min-height: 340px; }
+.buehne.kulturtoepfe { background: radial-gradient(110% 90% at 20% 40%, #46646F 0%, #37535F 55%, #2C454F 100%); }
+.buehne.kulturtoepfe .spruch { color: #F3E9D6; max-width: calc(100% - 350px); font-size: clamp(24px, 2.1vw, 28px); }
+.tablet {
+  position: absolute; right: 30px; top: 36px; width: 260px;
+  border-radius: 20px; border: 6px solid #1A2024; background: #000;
+  overflow: hidden; box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
+}
+.tablet img { width: 100%; }
+
 .text { padding: 28px 30px 30px; display: flex; flex-direction: column; flex: 1; }
 .titel { display: flex; gap: 18px; align-items: center; }
 .titel img { width: 64px; height: 64px; border-radius: 15px; flex: none; box-shadow: 0 1px 3px rgba(0, 0, 0, 0.15); }
@@ -162,6 +174,8 @@ h3 { margin: 0; font: 400 30px/1.2 var(--serif); letter-spacing: -0.01em; }
 /* Schmalere Bildschirme: Karten untereinander */
 @media (max-width: 1060px) and (min-width: 761px) {
   .apps { grid-template-columns: 1fr; max-width: 680px; margin: 0 auto; }
+  .app.breit { flex-direction: column; }
+  .app.breit .buehne { flex: none; height: 300px; min-height: 0; }
   .kontakt { max-width: 680px; margin-left: auto; margin-right: auto; }
 }
 
@@ -182,6 +196,10 @@ h3 { margin: 0; font: 400 30px/1.2 var(--serif); letter-spacing: -0.01em; }
   .telefon { width: 124px; border-radius: 18px; }
   .telefon:first-child { transform: rotate(4deg); }
   .telefon:last-child { display: none; }
+  .app.breit { flex-direction: column; }
+  .app.breit .buehne { flex: none; height: 250px; min-height: 0; }
+  .tablet { right: 18px; top: 26px; width: 138px; border-width: 5px; border-radius: 16px; }
+  .buehne.kulturtoepfe .spruch { font-size: 22px; max-width: calc(100% - 185px); }
   .text { padding: 24px 22px 26px; }
   h2 { font-size: 22px; }
   .kontakt { margin-top: 48px; padding-top: 32px; }
@@ -191,6 +209,7 @@ h3 { margin: 0; font: 400 30px/1.2 var(--serif); letter-spacing: -0.01em; }
 
 /* Sehr schmale Handys: Bildfläche nur mit Spruch */
 @media (max-width: 359px) {
-  .telefone { display: none; }
+  .telefone, .tablet { display: none; }
+  .app.breit .buehne { height: 170px; }
   .buehne { height: 170px; }
 }
