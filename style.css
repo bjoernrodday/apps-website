@@ -114,9 +114,7 @@ h1 {
 .buehne.morgenwaerts .telefon { border-color: #F1EEE8; }
 .buehne.morgenwaerts .spruch { color: #fff; }
 
-/* Kulturtöpfe: breite Karte über beide Spalten, Tablet statt Handys */
-.app.breit { grid-column: 1 / -1; flex-direction: row; }
-.app.breit .buehne { flex: 0 0 50%; height: auto; min-height: 340px; }
+/* Kulturtöpfe: Tablet statt Handys */
 .buehne.kulturtoepfe { background: radial-gradient(110% 90% at 20% 40%, #46646F 0%, #37535F 55%, #2C454F 100%); }
 .buehne.kulturtoepfe .spruch { color: #F3E9D6; max-width: calc(100% - 350px); font-size: clamp(24px, 2.1vw, 28px); }
 .tablet {
@@ -126,9 +124,24 @@ h1 {
 }
 .tablet img { width: 100%; }
 
+/* Naturtöpfe: helle Fläche mit großem Ahornsamen (keine Handys, Björns Wunsch) */
+.buehne.naturtoepfe { background: linear-gradient(150deg, #F8F3E8 0%, #EBE0CD 100%); }
+.buehne.naturtoepfe .spruch { color: #233958; text-shadow: none; top: 34px; transform: none; }
+.samen { position: absolute; right: 24px; bottom: 14px; width: min(84%, 430px); }
+
+/* Dunkelmodus: Zeichnung und Symbol freigestellt, Kachel nur als schmale Linie */
+@media (prefers-color-scheme: dark) {
+  .buehne.naturtoepfe { background: linear-gradient(150deg, #1B2836 0%, #131C25 100%); box-shadow: inset 0 0 0 1px var(--linie); }
+  .buehne.naturtoepfe .spruch { color: #F3EEE3; }
+}
+
 .text { padding: 28px 30px 30px; display: flex; flex-direction: column; flex: 1; }
 .titel { display: flex; gap: 18px; align-items: center; }
+.titel picture { flex: none; }
 .titel img { width: 64px; height: 64px; border-radius: 15px; flex: none; box-shadow: 0 1px 3px rgba(0, 0, 0, 0.15); }
+@media (prefers-color-scheme: dark) {
+  .titel img.freigestellt { padding: 6px; background: none; box-shadow: inset 0 0 0 1px #3B4B61; }
+}
 .status { margin: 0; font-size: 11.5px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--gruen); }
 .status.bald { color: var(--ocker); }
 h2 { margin: 2px 0 0; font-size: 25px; line-height: 1.2; font-weight: 700; letter-spacing: -0.015em; }
@@ -171,11 +184,15 @@ h3 { margin: 0; font: 400 30px/1.2 var(--serif); letter-spacing: -0.01em; }
 .recht address { font-style: normal; }
 .recht .stand { color: var(--grau); font-size: 14px; margin-top: 40px; }
 
+/* Kleine Computerfenster: iPad etwas kleiner, damit der Spruch Platz hat */
+@media (max-width: 1279px) and (min-width: 1061px) {
+  .tablet { width: 18.5vw; right: 24px; }
+  .buehne.kulturtoepfe .spruch { max-width: calc(100% - 18.5vw - 70px); }
+}
+
 /* Schmalere Bildschirme: Karten untereinander */
 @media (max-width: 1060px) and (min-width: 761px) {
   .apps { grid-template-columns: 1fr; max-width: 680px; margin: 0 auto; }
-  .app.breit { flex-direction: column; }
-  .app.breit .buehne { flex: none; height: 300px; min-height: 0; }
   .kontakt { max-width: 680px; margin-left: auto; margin-right: auto; }
 }
 
@@ -196,9 +213,9 @@ h3 { margin: 0; font: 400 30px/1.2 var(--serif); letter-spacing: -0.01em; }
   .telefon { width: 124px; border-radius: 18px; }
   .telefon:first-child { transform: rotate(4deg); }
   .telefon:last-child { display: none; }
-  .app.breit { flex-direction: column; }
-  .app.breit .buehne { flex: none; height: 250px; min-height: 0; }
   .tablet { right: 18px; top: 26px; width: 138px; border-width: 5px; border-radius: 16px; }
+  .buehne.naturtoepfe .spruch { top: 24px; font-size: 25px; }
+  .samen { right: 12px; bottom: 8px; width: min(92%, 345px); }
   .buehne.kulturtoepfe .spruch { font-size: 22px; max-width: calc(100% - 185px); }
   .text { padding: 24px 22px 26px; }
   h2 { font-size: 22px; }
@@ -210,6 +227,6 @@ h3 { margin: 0; font: 400 30px/1.2 var(--serif); letter-spacing: -0.01em; }
 /* Sehr schmale Handys: Bildfläche nur mit Spruch */
 @media (max-width: 359px) {
   .telefone, .tablet { display: none; }
-  .app.breit .buehne { height: 170px; }
+  .samen { width: 190px; }
   .buehne { height: 170px; }
 }
